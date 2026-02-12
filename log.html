@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account | ShopEasy</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background-image: url('https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .background-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(5px);
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 500px;
+            width: 90%;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+        
+        .account-header {
+            text-align: center;
+            padding: 30px 20px 20px;
+            background-color: #ff6b8b;
+            color: white;
+        }
+        
+        .account-header h1 {
+            margin: 0 0 10px;
+            font-size: 24px;
+        }
+        
+        .account-tabs {
+            display: flex;
+            background-color: #f8f9fa;
+        }
+        
+        .tab-btn {
+            padding: 15px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            color: #777;
+            flex: 1;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .tab-btn.active {
+            color: #ff6b8b;
+            background: white;
+            border-bottom: 3px solid #ff6b8b;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 25px;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        .form-group input:focus {
+            border-color: #ff6b8b;
+            outline: none;
+        }
+        
+        .form-group input:invalid {
+            border-color: #ff6b8b;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background-color: #ff6b8b;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+        
+        .btn:hover {
+            background-color: #ff4d73;
+        }
+        
+        .account-actions {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        .account-actions a {
+            color: #ff6b8b;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .account-actions a:hover {
+            text-decoration: underline;
+        }
+        
+        .account-menu {
+            display: none;
+        }
+        
+        .account-menu.active {
+            display: block;
+            padding: 20px;
+        }
+        
+        .menu-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+        
+        .menu-item a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+        }
+        
+        .menu-item i {
+            margin-right: 10px;
+            color: #ff6b8b;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .menu-item .arrow {
+            color: #999;
+        }
+        
+        .error-message {
+            color: #ff6b8b;
+            font-size: 13px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        input:invalid + .error-message {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-overlay"></div>
+    
+    <div class="container">
+        <div class="account-header">
+            <h1>My Account</h1>
+            <p id="welcome-message">Please log in or create an account</p>
+        </div>
+        
+        <!-- Login/Signup Tabs (shown when not logged in) -->
+        <div id="auth-section">
+            <div class="account-tabs">
+                <button class="tab-btn active" onclick="openTab('login')">Login</button>
+                <button class="tab-btn" onclick="openTab('signup')">Sign Up</button>
+            </div>
+            
+            <div id="login" class="tab-content active">
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email Address</label>
+                        <input type="email" id="login-email" required>
+                        <div class="error-message">Please enter a valid email address</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required minlength="6">
+                        <div class="error-message">Password must be at least 6 characters</div>
+                    </div>
+                    <button type="submit" class="btn">Login</button>
+                </form>
+                <div class="account-actions">
+                    <a href="#">Forgot your password?</a>
+                </div>
+            </div>
+            
+            <div id="signup" class="tab-content">
+                <form id="signup-form">
+                    <div class="form-group">
+                        <label for="signup-name">Full Name</label>
+                        <input type="text" id="signup-name" required pattern=".{3,}">
+                        <div class="error-message">Please enter your full name (min 3 characters)</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-email">Email Address</label>
+                        <input type="email" id="signup-email" required>
+                        <div class="error-message">Please enter a valid email address</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-password">Password</label>
+                        <input type="password" id="signup-password" required minlength="6">
+                        <div class="error-message">Password must be at least 6 characters</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-confirm">Confirm Password</label>
+                        <input type="password" id="signup-confirm" required>
+                        <div class="error-message">Please confirm your password</div>
+                    </div>
+                    <button type="submit" class="btn">Create Account</button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Account Menu (shown after login) -->
+        <div id="account-menu" class="account-menu">
+            <div class="menu-item">
+                <a href="#"><i class="fas fa-user"></i> Profile</a>
+                <i class="fas fa-chevron-right arrow"></i>
+            </div>
+            <div class="menu-item">
+                <a href="#"><i class="fas fa-map-marker-alt"></i> Addresses</a>
+                <i class="fas fa-chevron-right arrow"></i>
+            </div>
+            <div class="menu-item">
+                <a href="#"><i class="fas fa-heart"></i> Wishlist</a>
+                <i class="fas fa-chevron-right arrow"></i>
+            </div>
+            <div class="menu-item">
+                <a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab switching functionality
+        function openTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show the selected tab content and activate its button
+            document.getElementById(tabName).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+        
+        // Password confirmation validation
+        document.getElementById('signup-confirm').addEventListener('input', function() {
+            const password = document.getElementById('signup-password').value;
+            const confirm = this.value;
+            
+            if (password !== confirm) {
+                this.setCustomValidity("Passwords don't match");
+                this.nextElementSibling.textContent = "Passwords don't match";
+            } else {
+                this.setCustomValidity('');
+                this.nextElementSibling.textContent = "Please confirm your password";
+            }
+        });
+        
+        // Form submission handling
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (this.checkValidity()) {
+                simulateLogin();
+            }
+        });
+        
+        document.getElementById('signup-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (this.checkValidity()) {
+                simulateSignup();
+            }
+        });
+        
+        function simulateLogin() {
+            // Hide auth section and show account menu
+            document.getElementById('auth-section').style.display = 'none';
+            document.getElementById('account-menu').classList.add('active');
+            document.getElementById('welcome-message').textContent = 'Welcome back!';
+            
+            // In a real app, you would validate credentials with your backend
+            alert('Login successful! (This is a demo)');
+        }
+        
+        function simulateSignup() {
+            // Hide auth section and show account menu
+            document.getElementById('auth-section').style.display = 'none';
+            document.getElementById('account-menu').classList.add('active');
+            document.getElementById('welcome-message').textContent = 'Welcome to ShopEasy!';
+            
+            // In a real app, you would send the data to your backend
+            alert('Account created successfully! (This is a demo)');
+        }
+        
+        // Logout functionality
+        document.getElementById('logout-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('auth-section').style.display = 'block';
+            document.getElementById('account-menu').classList.remove('active');
+            document.getElementById('welcome-message').textContent = 'Please log in or create an account';
+            document.querySelector('.tab-btn').click(); // Reset to login tab
+            
+            // Reset forms
+            document.getElementById('login-form').reset();
+            document.getElementById('signup-form').reset();
+            
+            // In a real app, you would clear the session
+            alert('You have been logged out');
+        });
+    </script>
+    
+    <!-- Font Awesome for icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineStream - Free Movies</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #0f0f1a;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(to right, #1a1a2e, #16213e);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #e94560;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+        }
+        
+        .logo span {
+            color: #ffffff;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        
+        nav ul li a i {
+            margin-right: 8px;
+        }
+        
+        nav ul li a:hover {
+            color: #e94560;
+        }
+        
+        .search-container {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 5px 15px;
+            margin-left: 20px;
+        }
+        
+        .search-container input {
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            width: 200px;
+            outline: none;
+        }
+        
+        .search-container button {
+            background: transparent;
+            border: none;
+            color: #e94560;
+            cursor: pointer;
+        }
+        
+        /* Filter Section */
+        .filter-section {
+            background: linear-gradient(to right, #0f3460, #16213e);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 80px;
+            z-index: 90;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+        
+        .filter-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #e94560;
+            display: flex;
+            align-items: center;
+        }
+        
+        .filter-title i {
+            margin-right: 10px;
+        }
+        
+        .filter-options {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-select {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #0f3460;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            outline: none;
+        }
+        
+        .filter-select:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #e94560;
+        }
+        
+        .filter-select option {
+            background: #1a1a2e;
+        }
+        
+        .view-toggle {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .view-toggle button {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #0f3460;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .view-toggle button:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #e94560;
+        }
+        
+        .view-toggle button.active {
+            background: #e94560;
+            border-color: #e94560;
+        }
+        
+        /* Hero Section with Sliding Background */
+        .hero {
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .slider-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            perspective: 1000px;
+        }
+        
+        .slider {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            animation: rotate 30s infinite linear;
+        }
+        
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.9; /* 90% visibility */
+            backface-visibility: hidden;
+        }
+        
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Position each slide in 3D space */
+        .slide:nth-child(1) {
+            transform: rotateY(0deg) translateZ(600px);
+        }
+        
+        .slide:nth-child(2) {
+            transform: rotateY(90deg) translateZ(600px);
+        }
+        
+        .slide:nth-child(3) {
+            transform: rotateY(180deg) translateZ(600px);
+        }
+        
+        .slide:nth-child(4) {
+            transform: rotateY(270deg) translateZ(600px);
+        }
+        
+        /* Rotation animation */
+        @keyframes rotate {
+            from {
+                transform: rotateY(0);
+            }
+            to {
+                transform: rotateY(360deg);
+            }
+        }
+        
+        .hero-content {
+            background: rgba(15, 15, 26, 0.7);
+            padding: 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            max-width: 800px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #e94560;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #ff2e63;
+            transform: translateY(-3px);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin: 50px 0 30px;
+            font-size: 2rem;
+            color: #e94560;
+        }
+        
+        .movies {
+            padding: 20px 5%;
+        }
+        
+        .movie-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+        }
+        
+        .movie-card {
+            background: #1a1a2e;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .movie-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .movie-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        
+        .movie-info {
+            padding: 15px;
+        }
+        
+        .movie-info h3 {
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .movie-info p {
+            color: #a9a9a9;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .rating {
+            color: #ffc107;
+            margin-bottom: 10px;
+        }
+        
+        .watch-btn {
+            display: block;
+            background-color: #0f3460;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+        
+        .watch-btn:hover {
+            background-color: #16213e;
+        }
+        
+        footer {
+            background-color: #0c0c14;
+            padding: 40px 5%;
+            text-align: center;
+            margin-top: 50px;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links a {
+            color: #a9a9a9;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #e94560;
+        }
+        
+        .copyright {
+            color: #a9a9a9;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .filter-section {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .filter-options {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .view-toggle {
+                align-self: center;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .movie-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            }
+            
+            .hero-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="#" class="logo"><i class="fas fa-play-circle"></i>Cine<span>Stream</span></a>
+        <nav>
+            <ul>
+                <li><a href="#"><i class="fas fa-home"></i>Home</a></li>
+                <li><a href="#"><i class="fas fa-film"></i>Movies</a></li>
+                <li><a href="#"><i class="fas fa-tv"></i>TV Shows</a></li>
+                <li><a href="#"><i class="fas fa-heart"></i>Favorites</a></li>
+            </ul>
+        </nav>
+        <div class="search-container">
+            <input type="text" placeholder="Search movies...">
+            <button><i class="fas fa-search"></i></button>
+        </div>
+    </header>
+
+    <div class="filter-section">
+        <div class="filter-title"><i class="fas fa-filter"></i>Filter Movies</div>
+        <div class="filter-options">
+            <select class="filter-select">
+                <option>All Genres</option>
+                <option>Action</option>
+                <option>Comedy</option>
+                <option>Drama</option>
+                <option>Horror</option>
+                <option>Sci-Fi</option>
+            </select>
+            <select class="filter-select">
+                <option>All Years</option>
+                <option>2023</option>
+                <option>2022</option>
+                <option>2021</option>
+                <option>2020</option>
+            </select>
+            <select class="filter-select">
+                <option>All Ratings</option>
+                <option>9+</option>
+                <option>8+</option>
+                <option>7+</option>
+                <option>6+</option>
+            </select>
+            <select class="filter-select">
+                <option>Sort By</option>
+                <option>Newest</option>
+                <option>Oldest</option>
+                <option>Rating</option>
+                <option>Popularity</option>
+            </select>
+        </div>
+        <div class="view-toggle">
+            <button class="active"><i class="fas fa-th"></i></button>
+            <button><i class="fas fa-list"></i></button>
+        </div>
+    </div>
+
+    <section class="hero">
+        <!-- Sliding Background -->
+        <div class="slider-container">
+            <div class="slider">
+                <div class="slide">
+                    <img src="C:\Users\user\Downloads\avatar.jpg">
+                </div>
+                <div class="slide">
+                    <img src="C:\Users\user\Downloads\squid.jpg">
+                <div class="slide">
+                    <img src="C:\Users\user\Downloads\zotopia.jpg">
+                </div>
+                <div class="slide">
+                    <img src="C:\Users\user\Downloads\summer.jpg">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Hero Content -->
+        <div class="hero-content">
+            <h1>Thousands of Movies Free to Watch</h1>
+            <p>No sign up required. No hidden fees. Just endless entertainment with a stunning visual experience.</p>
+            <a href="#featured" class="btn">Browse Movies</a>
+        </div>
+    </section>
+
+    <section id="featured" class="movies">
+        <h2 class="section-title">Featured Movies</h2>
+        <div class="movie-grid">
+            <div class="movie-card">
+                <img src="https://source.unsplash.com/random/300x450/?action,movie" alt="Movie poster">
+                <div class="movie-info">
+                    <h3>Edge of Tomorrow</h3>
+                    <p>Action, Sci-Fi • 2020 • 2h 15m</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        8.5
+                    </div>
+                    <a href="#" class="watch-btn">Watch Now</a>
+                </div>
+            </div>
+            <div class="movie-card">
+                <img src="https://source.unsplash.com/random/300x450/?comedy,movie" alt="Movie poster">
+                <div class="movie-info">
+                    <h3>Laugh Out Loud</h3>
+                    <p>Comedy • 2021 • 1h 45m</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                        7.2
+                    </div>
+                    <a href="#" class="watch-btn">Watch Now</a>
+                </div>
+            </div>
+            <div class="movie-card">
+           8     <img src="https://source.unsplash.com/random/300x450/?drama,movie" alt="Movie poster">
+                <div class="movie-info">
+                    <h3>The Last Stand</h3>
+                    <p>Drama • 2019 • 2h 5m</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        9.1
+                    </div>
+                    <a href="#" class="watch-btn">Watch Now</a>
+                </div>
+            </div>
+            <div class="movie-card">
+                <img src="https://source.unsplash.com/random/300x450/?horror,movie" alt="Movie poster">
+                <div class="movie-info">
+                    <h3>Dark Shadows</h3>
+                    <p>Horror • 2022 • 1h 55m</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <i class="far fa-star"></i>
+                        7.8
+                    </div>
+                    <a href="#" class="watch-btn">Watch Now</a>
+                </div>
+            </div>
+            <div class="movie-card">
+                <img src="https://source.unsplash.com/random/300x450/?sci-fi,movie" alt="Movie poster">
+                <div class="movie-info">
+                    <h3>Space Odyssey</h3>
+                    <p>Sci-Fi • 2020 • 2h 25m</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        9.3
+                    </div>
+                    <a href="#" class="watch-btn">Watch Now</a>
+                </div>
+            </div>
+            <div class="movie-card">
+                <img src="https://source.unsplash.com/random/300x450/?romance,movie" alt="Movie poster">
+                <div class="movie-info">
+                    <h3>Love Forever</h3>
+                    <p>Romance • 2021 • 1h 50m</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                        8.0
+                    </div>
+                    <a href="#" class="watch-btn">Watch Now</a>
+                </div>
+            </div>
+            <div class="movie-card">
+                <img src="https://source.unsplash.com/random/300x450/?adventure,movie" alt="Movie poster">
+                <div class="movie-info">
+                    <h3>Lost Island</h3>
+                    <p>Adventure • 2018 • 2h 10m</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        8.7
+                    </div>
+                    <a href="#" class="watch-btn">Watch Now</a>
+                </div>
+            </div>
+            <div class="movie-card">
+                <img src="https://source.unsplash.com/random/300x450/?fantasy,movie" alt="Movie poster">
+                <div class="movie-info">
+                    <h3>Magic Kingdom</h3>
+                    <p>Fantasy • 2022 • 2h 15m</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                        8.2
+                    </div>
+                    <a href="#" class="watch-btn">Watch Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-links">
+            <a href="#">Home</a>
+            <a href="#">Movies</a>
+            <a href="#">TV Shows</a>
+            <a href="#">Genres</a>
+            <a href="#">New Releases</a>
+            <a href="#">FAQ</a>
+            <a href="#">Contact</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+        </div>
+        <p class="copyright">© 2023 CineStream. All rights reserved. This site does not store any files on our server, we only link to media that is hosted on 3rd party services.</p>
+    </footer>
+
+    <script>
+        // Simple functionality for view toggle buttons
+        document.querySelectorAll('.view-toggle button').forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.view-toggle button').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+        
+        // Simple functionality for filter selects
+        document.querySelectorAll('.filter-select').forEach(select => {
+            select.addEventListener('change', function() {
+                alert(`Filtering by: ${this.options[this.selectedIndex].text}`);
+            });
+        });
+    </script>
+</body>
+</html>
